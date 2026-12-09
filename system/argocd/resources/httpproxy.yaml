@@ -4,7 +4,7 @@ metadata:
   name: argocd
   namespace: argocd
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-http
+    cert-manager.io/cluster-issuer: letsencrypt-http-stg
 spec:
   virtualhost:
     fqdn: argocd.kumulus.club
@@ -33,7 +33,7 @@ metadata:
 spec:
   secretName: argocd-tls
   issuerRef:
-    name: letsencrypt-http
+    name: letsencrypt-http-stg
     kind: ClusterIssuer
   commonName: argocd.kumulus.club
   dnsNames:
