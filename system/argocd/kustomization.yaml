@@ -6,7 +6,7 @@ namespace: argocd
 resources:
   - resources/foundation.yaml
   - resources/argocd-projects.yaml
-#  - resources/httpproxy.yaml
+  - resources/httpproxy.yaml
   - resources/network-policy.yaml
 
 secretGenerator:
