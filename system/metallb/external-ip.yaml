@@ -5,7 +5,7 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-    - 142.137.247.220/32
+    - 10.100.130.150/32
   serviceAllocation:
     namespaces:
       - contour-external
