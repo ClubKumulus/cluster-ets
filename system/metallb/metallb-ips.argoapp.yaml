@@ -6,7 +6,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "-75"
 spec:
-  project: k8s-shared
+  project: cluster-ets
   destination:
     server: https://kubernetes.default.svc
     namespace: metallb-system
