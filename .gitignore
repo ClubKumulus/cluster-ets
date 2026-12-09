@@ -1,0 +1,10 @@
+charts
+*secret.yaml
+
+# Terraform
+.terraform
+*.secret
+*.tfvars
+*.tfstate*
+*.terraform.lock.hcl
+.htpasswd*

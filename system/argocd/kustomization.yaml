@@ -1,0 +1,29 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: argocd
+
+resources:
+  - resources/foundation.yaml
+  - resources/argocd-projects.yaml
+#  - resources/httpproxy.yaml
+  - resources/network-policy.yaml
+
+secretGenerator:
+  - name: cluster-kubernetes.default.svc
+    options:
+      disableNameSuffixHash: true
+      labels:
+        stack: k8s-foundation
+        argocd.argoproj.io/secret-type: cluster
+    literals:
+      - server=https://kubernetes.default.svc
+      - name=cluster-ets # repository name
+      - namespace=*
+
+helmCharts:
+  - name: argo-cd
+    repo: oci://ghcr.io/argoproj/argo-helm
+    version: 10.20.6
+    releaseName: argocd
+    valuesFile: helm/values.yaml

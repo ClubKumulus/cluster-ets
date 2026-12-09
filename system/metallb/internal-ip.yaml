@@ -1,0 +1,20 @@
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: internal-ip
+  namespace: metallb-system
+spec:
+  addresses:
+    - 10.100.130.150/24
+  serviceAllocation:
+    namespaces:
+      - contour-internal
+---
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: internal-ip
+  namespace: metallb-system
+spec:
+  ipAddressPools:
+    - internal-ip

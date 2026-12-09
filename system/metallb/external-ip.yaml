@@ -1,0 +1,21 @@
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: public-ip
+  namespace: metallb-system
+spec:
+  addresses:
+    - 142.137.247.220/32
+  serviceAllocation:
+    namespaces:
+      - contour-external
+      - contour
+---
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: public-ip
+  namespace: metallb-system
+spec:
+  ipAddressPools:
+    - public-ip

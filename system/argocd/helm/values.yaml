@@ -1,0 +1,9 @@
+# ref: https://github.com/argoproj/argo-helm/blob/main/charts/argo-cd/values.yaml
+global:
+  domain: argocd.kumulus.club
+
+configs:
+  # ref: https://github.com/argoproj/argo-cd/blob/master/docs/operator-manual/argocd-cm.yaml
+  cm:
+    "kustomize.buildOptions": "--enable-helm"
+    # TODO: auth (#15)
