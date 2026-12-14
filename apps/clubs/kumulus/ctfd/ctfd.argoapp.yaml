@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ctfd
+  namespace: argocd
+  annotations:
+    link.argocd.argoproj.io/httpproxy: "ctfd.kumulus.club|https://ctfd.kumulus.club"
+    argocd.argoproj.io/sync-wave: "1"
+    k8s.kumulus.club/club: kumulus
+  labels:
+    k8s.kumulus.club/club: kumulus
+spec:
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ctfd
+  project: kumulus
+  source:
+    repoURL: https://github.com/ClubKumulus/k8s-shared.git
+    path: apps/clubs/kumulus/ctfd/prod
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+    managedNamespaceMetadata:
+      labels:
+        k8s.kumulus.club/club: kumulus
+      annotations:
+        k8s.kumulus.club/club: kumulus
