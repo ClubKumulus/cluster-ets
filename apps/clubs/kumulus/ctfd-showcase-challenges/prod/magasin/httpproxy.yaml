@@ -1,0 +1,17 @@
+apiVersion: projectcontour.io/v1
+kind: HTTPProxy
+metadata:
+  name: magasin-httpproxy
+spec:
+  virtualhost:
+    fqdn: magasin.ctf.kumulus.club
+    tls:
+      secretName: magasin-tls
+      minimumProtocolVersion: "1.3"
+  routes:
+    - conditions:
+        - prefix: /
+      services:
+        - name: magasin
+          port: 80
+      enableWebsockets: true

@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: magasin
+  annotations:
+    kube-score/ignore: pod-networkpolicy, pod-probes-identical, container-security-context-readonlyrootfilesystem, container-security-context-user-group-id, pod-disruption-budget
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: magasin
+  template:
+    metadata:
+      labels:
+        app: magasin
+
+    spec:
+      securityContext:
+        fsGroup: 1001
+      imagePullSecrets:
+        - name: ghcr-clubkumulus-secret
+      containers:
+        - name: magasin
+          image: ghcr.io/lea1496/kumulus-demo-magasin:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 40
+            periodSeconds: 20
+            failureThreshold: 5
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 40
+            periodSeconds: 20
+            failureThreshold: 5
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+              ephemeral-storage: 256Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
+              ephemeral-storage: 1Gi
+
+          securityContext:
+            runAsUser: 1001
+            runAsGroup: 1001
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
