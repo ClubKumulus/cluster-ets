@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ctfd-showcase-challenges
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    k8s.kumulus.club/club: kumulus
+  labels:
+    k8s.kumulus.club/club: kumulus
+spec:
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ctfd-showcase-challenges
+  project: cluster-ets
+  source:
+    repoURL: https://github.com/ClubKumulus/cluster-ets.git
+    path: apps/clubs/kumulus/ctfd-showcase-challenges/prod
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+    managedNamespaceMetadata:
+      labels:
+        k8s.kumulus.club/club: kumulus
+      annotations:
+        k8s.kumulus.club/club: kumulus
