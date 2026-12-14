@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - httpproxy.yaml
   - certificate.yaml
+  - dnsendpoint.yaml
   - ../base/
 labels:
   - pairs:
