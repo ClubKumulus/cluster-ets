@@ -5,7 +5,7 @@ metadata:
   annotations:
     kube-score/ignore: pod-networkpolicy, pod-probes-identical, container-security-context-readonlyrootfilesystem, container-security-context-user-group-id, pod-disruption-budget
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: ctfd
