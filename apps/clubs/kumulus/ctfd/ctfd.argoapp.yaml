@@ -15,7 +15,7 @@ spec:
     namespace: ctfd
   project: kumulus
   source:
-    repoURL: https://github.com/ClubKumulus/k8s-shared.git
+    repoURL: https://github.com/ClubKumulus/cluster-ets.git
     path: apps/clubs/kumulus/ctfd/prod
     targetRevision: HEAD
   syncPolicy:
