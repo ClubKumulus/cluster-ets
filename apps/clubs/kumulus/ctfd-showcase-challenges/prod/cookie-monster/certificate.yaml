@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: cookie-monster-tls
+spec:
+  secretName: cookie-monster-tls
+  issuerRef:
+    name: letsencrypt-http
+    kind: ClusterIssuer
+  commonName: cookie-monster.ctf.kumulus.club
+  dnsNames:
+    - cookie-monster.ctf.kumulus.club

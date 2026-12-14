@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: ctfd
+  name: ctfd-showcase-challenges
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "1"
@@ -15,7 +15,7 @@ spec:
   project: cluster-ets
   source:
     repoURL: https://github.com/ClubKumulus/cluster-ets.git
-    path: apps/clubs/kumulus/ctfd-showcase-challenges/
+    path: apps/clubs/kumulus/ctfd-showcase-challenges/prod
     targetRevision: HEAD
   syncPolicy:
     automated:

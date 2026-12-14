@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: pirateregister-tls
+spec:
+  secretName: pirateregister-tls
+  issuerRef:
+    name: letsencrypt-http
+    kind: ClusterIssuer
+  commonName: pirateregister.ctf.kumulus.club
+  dnsNames:
+    - pirateregister.ctf.kumulus.club
