@@ -22,6 +22,8 @@ spec:
       volumes:
         - name: nginx-cache
           emptyDir: {}
+        - name: nginx-run
+          emptyDir: {}
       containers:
         - name: nippori
           image: ghcr.io/lea1496/kumulus-demo-nippori:latest
@@ -31,6 +33,8 @@ spec:
           volumeMounts:
             - name: nginx-cache
               mountPath: /var/cache/nginx
+            - name: nginx-run
+              mountPath: /run
 
           readinessProbe:
             httpGet:
