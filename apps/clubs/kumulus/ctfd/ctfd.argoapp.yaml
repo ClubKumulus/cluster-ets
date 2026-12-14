@@ -13,7 +13,7 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: ctfd
-  project: kumulus
+  project: cluster-ets
   source:
     repoURL: https://github.com/ClubKumulus/cluster-ets.git
     path: apps/clubs/kumulus/ctfd/prod
