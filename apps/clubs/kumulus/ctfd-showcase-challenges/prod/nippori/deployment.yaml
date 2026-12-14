@@ -19,12 +19,18 @@ spec:
         fsGroup: 1001
       imagePullSecrets:
         - name: ghcr-clubkumulus-secret
+      volumes:
+        - name: nginx-cache
+          emptyDir: {}
       containers:
         - name: nippori
           image: ghcr.io/lea1496/kumulus-demo-nippori:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
+          volumeMounts:
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
 
           readinessProbe:
             httpGet:
